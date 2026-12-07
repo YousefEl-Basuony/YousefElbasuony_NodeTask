@@ -1,33 +1,63 @@
 # YousefElbasuony_NodeTask
 
-A simple Node.js, Express, MongoDB (Mongoose), and EJS application to store and display user names.
+A clean and lightweight **Node.js**, **Express**, **MongoDB**, and **EJS** web application for storing and displaying user names.
+
+## Preview
+
+![Store & Display User Names](./screenshots/preview.png)
 
 ## Features
 
-- Submit a user name through a web form (`POST /add-name`).
-- Save submitted names in MongoDB using a Mongoose schema and model.
-- Retrieve and display all saved names on the home page (`GET /`) using EJS.
+- **Add User Names:** Submit a name through a simple HTML form (`POST /add-name`).
+- **MongoDB Persistence:** Validate and store user names in MongoDB using a Mongoose schema (`Model/Users.js`).
+- **Dynamic Server Rendering:** Fetch all saved names from MongoDB and render them with EJS (`GET /`).
+- **Clean UI:** Minimal, responsive card layout built with EJS and CSS.
+
+## Tech Stack
+
+- **Runtime:** Node.js
+- **Web Framework:** Express (`^5.3.0`)
+- **Database & ODM:** MongoDB + Mongoose (`^9.13.2`)
+- **View Engine:** EJS (`^7.0.2`)
 
 ## Project Structure
 
 ```text
 YousefElbasuony_NodeTask/
 ├── Model/
-│   └── Users.js        # Mongoose schema & model for User
+│   └── Users.js          # Mongoose User schema & model
 ├── views/
-│   └── index.ejs       # EJS template for the UI
+│   └── index.ejs         # EJS frontend template
 ├── screenshots/
-│   └── preview.png     # Application screenshot
-├── app.js              # Express server & MongoDB connection
-└── package.json        # Project dependencies
+│   └── preview.png       # Application screenshot
+├── .gitignore
+├── app.js                # Express app, routes, & MongoDB connection
+└── package.json          # Project metadata & dependencies
 ```
 
-## Prerequisites
+## Database Schema
 
-- [Node.js](https://nodejs.org/)
+`Model/Users.js` defines the `User` model:
+
+| Field | Type | Constraints |
+| --- | --- | --- |
+| `name` | `String` | `required: true`, `trim: true` |
+
+## Routes
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/` | Fetches all saved users from MongoDB and renders `views/index.ejs` |
+| `POST` | `/add-name` | Saves `req.body.name` to MongoDB and redirects back to `/` |
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) installed
 - [MongoDB](https://www.mongodb.com/) running locally on `mongodb://localhost:27017/Users`
 
-## Installation & Run
+### Run Locally
 
 1. Install dependencies:
    ```bash
@@ -39,11 +69,7 @@ YousefElbasuony_NodeTask/
    node app.js
    ```
 
-3. Open in your browser:
+3. Open your browser and visit:
    ```text
    http://localhost:3000
    ```
-
-## Preview
-
-![Store & Display User Names Preview](./screenshots/preview.png)
